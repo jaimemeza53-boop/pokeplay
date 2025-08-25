@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokePlay</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff0000"/>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#fff; color:#333; text-align:center; }
+    #splash { 
+      position:fixed; top:0; left:0; width:100%; height:100%; 
+      display:flex; flex-direction:column; justify-content:center; align-items:center; 
+      background:#ff0000; color:white; font-size:2em;
+    }
+    #splash img { width:150px; animation: spin 2s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="icon-192.png" alt="Pokebola">
+    <p>PokePlay</p>
+  </div>
+
+  <div id="app" style="display:none;">
+    <h1>Bienvenido a PokePlay</h1>
+    <p>Tablero para jugar con tus cartas físicas de Pokémon.</p>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("splash").style.display = "none";
+      document.getElementById("app").style.display = "block";
+    }, 2500);
+  </script>
+</body>
+</html>
